@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from 'react-redux'
 import { plantsByCategory } from '../data/plants.js'
-import { addToCart, selectCartItemsMap } from '../store/CartSlice.jsx'
+import { addItem, selectCartItemsMap } from '../store/CartSlice.jsx'
 
 const currencyFormatter = new Intl.NumberFormat('en-US', {
   style: 'currency',
@@ -55,7 +55,7 @@ function ProductList() {
                       className="add-button"
                       type="button"
                       disabled={isAdded}
-                      onClick={() => dispatch(addToCart(plant))}
+                      onClick={() => dispatch(addItem(plant))}
                     >
                       {isAdded ? 'Added to Cart' : 'Add to Cart'}
                     </button>

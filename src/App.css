@@ -35,9 +35,14 @@
   line-height: 0.92;
 }
 
-.about-panel {
+.about-us-container {
   display: grid;
   gap: 18px;
+}
+
+.about-us-copy {
+  display: grid;
+  gap: 14px;
 }
 
 .hero-copy {

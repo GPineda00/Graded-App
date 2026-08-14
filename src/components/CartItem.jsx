@@ -1,12 +1,11 @@
 import { Link } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import {
-  decrementQuantity,
-  incrementQuantity,
-  removeFromCart,
+  removeItem,
   selectCartCount,
   selectCartItems,
   selectCartTotal,
+  updateQuantity,
 } from '../store/CartSlice.jsx'
 
 const currencyFormatter = new Intl.NumberFormat('en-US', {
@@ -22,6 +21,28 @@ function CartItem() {
 
   const handleCheckout = () => {
     window.alert('Checkout coming soon.')
+  }
+
+  const handleIncrement = (item) => {
+    dispatch(
+      updateQuantity({
+        itemId: item.id,
+        quantity: item.quantity + 1,
+      }),
+    )
+  }
+
+  const handleDecrement = (item) => {
+    dispatch(
+      updateQuantity({
+        itemId: item.id,
+        quantity: item.quantity - 1,
+      }),
+    )
+  }
+
+  const handleRemove = (itemId) => {
+    dispatch(removeItem(itemId))
   }
 
   return (
@@ -100,7 +121,7 @@ function CartItem() {
                         className="quantity-button"
                         type="button"
                         aria-label={`Decrease ${item.name}`}
-                        onClick={() => dispatch(decrementQuantity(item.id))}
+                        onClick={() => handleDecrement(item)}
                       >
                         -
                       </button>
@@ -109,7 +130,7 @@ function CartItem() {
                         className="quantity-button"
                         type="button"
                         aria-label={`Increase ${item.name}`}
-                        onClick={() => dispatch(incrementQuantity(item.id))}
+                        onClick={() => handleIncrement(item)}
                       >
                         +
                       </button>
@@ -118,7 +139,7 @@ function CartItem() {
                     <button
                       className="remove-button"
                       type="button"
-                      onClick={() => dispatch(removeFromCart(item.id))}
+                      onClick={() => handleRemove(item.id)}
                     >
                       Delete
                     </button>
@@ -127,6 +148,13 @@ function CartItem() {
               </article>
             ))}
           </div>
+
+          <article className="summary-card cart-total-card">
+            <span className="summary-label">Total Cart Amount</span>
+            <strong className="summary-value">
+              {currencyFormatter.format(totalCost)}
+            </strong>
+          </article>
 
           <div className="cart-actions">
             <Link className="secondary-button" to="/plants">
